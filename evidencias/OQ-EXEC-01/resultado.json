@@ -1,0 +1,1019 @@
+{
+  "execucao": "OQ-EXEC-01",
+  "protocolo": "OQ-001",
+  "versaoSoftware": "1.0.0",
+  "shaFluxo": "7f72d43d2f9f97936f12e0a44c92906b862ffaeac27d5d262d631299b88dea10",
+  "commit": "7d62357",
+  "alteracoesPendentes": false,
+  "node": "v22.24.0",
+  "inicio": "2026-12-26T21:13:10.970Z",
+  "casos": [
+    {
+      "id": "OQ-01",
+      "titulo": "Ciclo completo em condição nominal",
+      "urs": [
+        "URS-01",
+        "URS-02",
+        "URS-03",
+        "URS-04",
+        "URS-05",
+        "URS-07",
+        "URS-24"
+      ],
+      "inicio": "2026-12-26T21:13:10.971Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Iniciar o ciclo com a receita padrão e aguardar o fim.",
+          "esperado": "Estado CONCLUIDO e status LIMPO.",
+          "obtido": "Ciclo CIP-20261226-001: CONCLUIDO, LIMPO, 65,7 min de processo",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.794Z"
+        },
+        {
+          "n": 2,
+          "acao": "Conferir na trilha a ordem das fases.",
+          "esperado": "Seis fases na ordem da URS-01.",
+          "obtido": "ALCALINA > ENXAGUE_INTERMEDIARIO > ACIDA > ENXAGUE_FINAL > DRENAGEM_FINAL",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:13:28.796Z"
+        },
+        {
+          "n": 3,
+          "acao": "Recalcular o contato alcalino pela tendência, sem usar o relatório.",
+          "esperado": "≥ 10 min com retorno ≥ 70 °C, 60 a 90 mS/cm e ≥ 160 L/min.",
+          "obtido": "120 registros válidos de 5 s = 10,0 min, mínima de 70,1 °C",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.796Z"
+        },
+        {
+          "n": 4,
+          "acao": "Recalcular o contato ácido pela tendência.",
+          "esperado": "≥ 5 min com retorno ≥ 55 °C, 45 a 72 mS/cm e ≥ 160 L/min.",
+          "obtido": "60 registros válidos de 5 s = 5,0 min, mínima de 55,2 °C",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.796Z"
+        },
+        {
+          "n": 5,
+          "acao": "Conferir na tendência o fim do enxágue final.",
+          "esperado": "Últimos 60 s de circulação com CT-102 ≤ 5,0 µS/cm.",
+          "obtido": "Máxima dos últimos 60 s: 4,77 µS/cm",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.796Z"
+        },
+        {
+          "n": 6,
+          "acao": "Conferir o intervalo e a hora UTC da tendência.",
+          "esperado": "Uma linha a cada 5 s de processo, hora UTC em todas.",
+          "obtido": "789 linhas, intervalo(s) de 5 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.797Z"
+        }
+      ],
+      "resultado": "REPROVADO",
+      "fim": "2026-12-26T21:13:28.797Z"
+    },
+    {
+      "id": "OQ-02",
+      "titulo": "Condições de início do ciclo",
+      "urs": [
+        "URS-08"
+      ],
+      "inicio": "2026-12-26T21:13:28.797Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Pedir início sem lote anterior.",
+          "esperado": "Recusado (409) com a causa.",
+          "obtido": "409: Equipamento e lote anterior são obrigatórios",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.862Z"
+        },
+        {
+          "n": 2,
+          "acao": "Pedir início sem equipamento.",
+          "esperado": "Recusado (409) com a causa.",
+          "obtido": "409: Equipamento e lote anterior são obrigatórios",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:28.863Z"
+        },
+        {
+          "n": 3,
+          "acao": "Desconectar o painel de manobra e pedir início.",
+          "esperado": "Recusado (409), causa AL-10.",
+          "obtido": "409: Condição impeditiva presente: AL-10",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:29.356Z"
+        },
+        {
+          "n": 4,
+          "acao": "Com um ciclo em andamento, pedir novo início.",
+          "esperado": "Recusado (409), ciclo atual preservado.",
+          "obtido": "409: Skid não está pronto. Ciclo ativo CIP-20261226-002",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:29.471Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:13:29.471Z"
+    },
+    {
+      "id": "OQ-03",
+      "titulo": "Contagem do tempo de contato",
+      "urs": [
+        "URS-02",
+        "URS-03",
+        "URS-06"
+      ],
+      "inicio": "2026-12-26T21:13:29.471Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "No contato da fase ALCALINA, simular TT-102 em 69 °C.",
+          "esperado": "A contagem para e volta quando o valor normaliza.",
+          "obtido": "Parada em 20,5 s durante 20,0 s de processo, depois seguiu até 42,0 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:37.689Z"
+        },
+        {
+          "n": 2,
+          "acao": "No contato da fase ALCALINA, simular CT-101 em 95 mS/cm.",
+          "esperado": "A contagem para e volta quando o valor normaliza.",
+          "obtido": "Parada em 42,5 s durante 20,0 s de processo, depois seguiu até 64,0 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:40.091Z"
+        },
+        {
+          "n": 3,
+          "acao": "No contato da fase ACIDA, simular CT-101 em 40 mS/cm.",
+          "esperado": "A contagem para e volta quando o valor normaliza.",
+          "obtido": "Parada em 18,0 s durante 20,0 s de processo, depois seguiu até 39,5 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:55.609Z"
+        },
+        {
+          "n": 4,
+          "acao": "No contato da fase ACIDA, simular TT-102 em 54 °C.",
+          "esperado": "A contagem para e volta quando o valor normaliza.",
+          "obtido": "Parada em 40,0 s durante 20,0 s de processo, depois seguiu até 61,5 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:13:58.028Z"
+        },
+        {
+          "n": 5,
+          "acao": "Reter o ciclo no contato (painel desconectado), reconhecer e retomar.",
+          "esperado": "A contagem recomeça do zero e completa o tempo integral.",
+          "obtido": "Retido com 213,5 s, retomado com 0,0 s. Último trecho contínuo: 10,0 min",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:07.756Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:14:07.756Z"
+    },
+    {
+      "id": "OQ-04",
+      "titulo": "Enxágue final com condutividade acima do limite",
+      "urs": [
+        "URS-04",
+        "URS-07",
+        "URS-16"
+      ],
+      "inicio": "2026-12-26T21:14:07.756Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Alimentar água com 6 µS/cm e chegar ao enxágue final.",
+          "esperado": "O enxágue não termina. AL-07 após 30 min e ciclo RETIDO.",
+          "obtido": "RETIDO com 30,0 min no passo, CT-102 em 6,0 µS/cm, AL-07",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:29.876Z"
+        },
+        {
+          "n": 2,
+          "acao": "Fazer a condutividade oscilar: 40 s no limite, um pico, 40 s no limite.",
+          "esperado": "O enxágue não termina antes de 60 s contínuos.",
+          "obtido": "Após o pico: ainda enxaguando aos 40 s, encerrado aos 62,0 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:35.274Z"
+        },
+        {
+          "n": 3,
+          "acao": "Abortar o ciclo com motivo e ler o relatório.",
+          "esperado": "REPROVADO e status SUJO.",
+          "obtido": "REPROVADO, SUJO: Abortado: Ensaio OQ-04",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:35.279Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:14:35.279Z"
+    },
+    {
+      "id": "OQ-05",
+      "titulo": "Parada de emergência",
+      "urs": [
+        "URS-07",
+        "URS-09"
+      ],
+      "inicio": "2026-12-26T21:14:35.280Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Acionar a emergência durante o contato alcalino.",
+          "esperado": "Todas as saídas desligadas em até 1 s de processo.",
+          "obtido": "EMERGENCIA em 1,0 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:42.094Z"
+        },
+        {
+          "n": 2,
+          "acao": "Tentar rearmar com o botão ainda acionado.",
+          "esperado": "Recusado (409).",
+          "obtido": "409: Causa ainda presente: AL-01",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:42.096Z"
+        },
+        {
+          "n": 3,
+          "acao": "Soltar o botão e aguardar 60 s de processo sem comando.",
+          "esperado": "Continua em EMERGENCIA com as saídas desligadas.",
+          "obtido": "EMERGENCIA, saídas desligadas",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:44.291Z"
+        },
+        {
+          "n": 4,
+          "acao": "Pedir rearme como operador.",
+          "esperado": "Recusado (403).",
+          "obtido": "403: Perfil sem permissão",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:44.293Z"
+        },
+        {
+          "n": 5,
+          "acao": "Rearmar como supervisor e ler o relatório.",
+          "esperado": "Skid PRONTO, ciclo REPROVADO, status SUJO.",
+          "obtido": "PRONTO, REPROVADO, SUJO",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:44.700Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:14:44.700Z"
+    },
+    {
+      "id": "OQ-06",
+      "titulo": "Proteção da bomba",
+      "urs": [
+        "URS-10"
+      ],
+      "inicio": "2026-12-26T21:14:44.700Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Em circulação, simular nível de 29 L.",
+          "esperado": "P-101 desliga em até 1 s, AL-04, ciclo RETIDO.",
+          "obtido": "P-101 desligada em 1,0 s, RETIDO, AL-04",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:49.008Z"
+        },
+        {
+          "n": 2,
+          "acao": "Repetir com nível de 31 L.",
+          "esperado": "A bomba continua ligada.",
+          "obtido": "P-101 ligada, EM_CICLO",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:14:54.431Z"
+        },
+        {
+          "n": 3,
+          "acao": "Em recirculação, travar V-104 fechada, sem caminho de retorno.",
+          "esperado": "P-101 desliga em até 6 s.",
+          "obtido": "P-101 desligada em 6,0 s, AL-11",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:04.128Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:15:04.128Z"
+    },
+    {
+      "id": "OQ-07",
+      "titulo": "Vazão baixa e corte do aquecimento",
+      "urs": [
+        "URS-05",
+        "URS-11"
+      ],
+      "inicio": "2026-12-26T21:15:04.128Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "No aquecimento, reduzir a capacidade da bomba para 50 %.",
+          "esperado": "Vapor cortado quando FT-101 < 100 L/min.",
+          "obtido": "XV-101 fechada em 7,0 s com 98,4 L/min, IT-05",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:12.148Z"
+        },
+        {
+          "n": 2,
+          "acao": "Manter a condição.",
+          "esperado": "AL-03 após 30 s abaixo de 160 L/min e ciclo RETIDO.",
+          "obtido": "RETIDO, AL-03",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:13.345Z"
+        },
+        {
+          "n": 3,
+          "acao": "Simular TT-101 em 84,5 °C.",
+          "esperado": "Aquecimento permanece liberado.",
+          "obtido": "XV-101 aberta, EM_CICLO",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:17.664Z"
+        },
+        {
+          "n": 4,
+          "acao": "Simular TT-101 em 85,5 °C.",
+          "esperado": "XV-101 fecha em até 1 s, AL-05, ciclo RETIDO.",
+          "obtido": "XV-101 fechada em 1,0 s, AL-05",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:18.666Z"
+        },
+        {
+          "n": 5,
+          "acao": "Travar a válvula de controle TV-101 aberta durante o contato.",
+          "esperado": "XV-101 corta o vapor e a temperatura real não passa de 87 °C.",
+          "obtido": "Máxima de 84,9 °C, AL-05",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:31.990Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:15:31.990Z"
+    },
+    {
+      "id": "OQ-08",
+      "titulo": "Intertravamento da dosagem",
+      "urs": [
+        "URS-12"
+      ],
+      "inicio": "2026-12-26T21:15:31.990Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Executar o nó de intertravamentos extraído de flows.json com todas as combinações de pedidos, em cinco condições de processo.",
+          "esperado": "Nenhuma combinação libera P-102 e P-103 juntas, nem dosagem sem P-101, V-104 e vazão.",
+          "obtido": "2560 combinações, 0 violações, 128 liberações corretas de uma única bomba",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:31.996Z"
+        },
+        {
+          "n": 2,
+          "acao": "Durante um ciclo completo, amostrar as saídas.",
+          "esperado": "P-102 e P-103 atuam em fases diferentes e nunca juntas.",
+          "obtido": "P-102 em ALCALINA, P-103 em ACIDA, 0 amostras juntas",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:48.923Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:15:48.923Z"
+    },
+    {
+      "id": "OQ-09",
+      "titulo": "Nível alto",
+      "urs": [
+        "URS-13"
+      ],
+      "inicio": "2026-12-26T21:15:48.923Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "No enchimento, simular LT-101 em 451 L.",
+          "esperado": "V-101 fecha em até 1 s, AL-09, ciclo RETIDO.",
+          "obtido": "V-101 fechada em 1,0 s, AL-09",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:15:50.519Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:15:50.519Z"
+    },
+    {
+      "id": "OQ-10",
+      "titulo": "Falha de sinal dos instrumentos",
+      "urs": [
+        "URS-14"
+      ],
+      "inicio": "2026-12-26T21:15:50.519Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "No contato, levar FT-101 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 8,0 s, AL-02. 21,5 mA: 2,5 s, AL-02",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:16:02.040Z"
+        },
+        {
+          "n": 2,
+          "acao": "No contato, levar TT-101 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 2,5 s, AL-02. 21,5 mA: 1,0 s, AL-05",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:16:07.755Z"
+        },
+        {
+          "n": 3,
+          "acao": "No contato, levar TT-102 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 2,5 s, AL-02. 21,5 mA: 16,0 s, AL-02",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:16:12.459Z"
+        },
+        {
+          "n": 4,
+          "acao": "No contato, levar CT-101 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 3,0 s, AL-02. 21,5 mA: 2,5 s, AL-02",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:16:18.661Z"
+        },
+        {
+          "n": 5,
+          "acao": "No contato, levar CT-102 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 8,5 s, AL-02. 21,5 mA: 3,0 s, AL-02",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:16:23.375Z"
+        },
+        {
+          "n": 6,
+          "acao": "No contato, levar LT-101 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 1,0 s, AL-04. 21,5 mA: 1,0 s, AL-09",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:16:27.598Z"
+        },
+        {
+          "n": 7,
+          "acao": "No contato, levar PT-101 a 3,5 mA e depois a 21,5 mA.",
+          "esperado": "Nos dois casos: AL-02 em até 3 s, ciclo RETIDO, saídas desligadas.",
+          "obtido": "3,5 mA: 2,5 s, AL-02. 21,5 mA: 2,5 s, AL-02",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:16:34.793Z"
+        },
+        {
+          "n": 8,
+          "acao": "Manter FT-101 em 3,7 mA por 10 s, dentro da faixa NE 43.",
+          "esperado": "Não gera AL-02.",
+          "obtido": "EM_CICLO, alarmes: nenhum",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:16:35.800Z"
+        }
+      ],
+      "resultado": "REPROVADO",
+      "fim": "2026-12-26T21:16:35.800Z"
+    },
+    {
+      "id": "OQ-11",
+      "titulo": "Confirmação de posição das válvulas",
+      "urs": [
+        "URS-15"
+      ],
+      "inicio": "2026-12-26T21:16:35.800Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Em ALCALINA / ENCHER, travar V-101 fechada.",
+          "esperado": "AL-11 com a válvula identificada em até 6 s, ciclo RETIDO.",
+          "obtido": "6,0 s: Válvula V-101 não confirmou a posição",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:16:43.420Z"
+        },
+        {
+          "n": 2,
+          "acao": "Em ALCALINA / AQUECER, travar V-104 fechada.",
+          "esperado": "AL-11 com a válvula identificada em até 6 s, ciclo RETIDO.",
+          "obtido": "6,0 s: Válvula V-104 não confirmou a posição",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:16:53.944Z"
+        },
+        {
+          "n": 3,
+          "acao": "Em ALCALINA / AQUECER, travar V-105 aberta.",
+          "esperado": "AL-11 com a válvula identificada em até 6 s, ciclo RETIDO.",
+          "obtido": "6,0 s: Válvula V-105 não confirmou a posição",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:17:04.447Z"
+        },
+        {
+          "n": 4,
+          "acao": "Em ALCALINA / DRENAR, travar V-106 fechada.",
+          "esperado": "AL-11 com a válvula identificada em até 6 s, ciclo RETIDO.",
+          "obtido": "7,5 s: Válvula V-106 não confirmou a posição",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:17:16.662Z"
+        },
+        {
+          "n": 5,
+          "acao": "Em ALCALINA / AQUECER, travar V-106 aberta.",
+          "esperado": "AL-11 com a válvula identificada em até 6 s, ciclo RETIDO.",
+          "obtido": "6,0 s: Válvula V-106 não confirmou a posição",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:17:27.186Z"
+        }
+      ],
+      "resultado": "REPROVADO",
+      "fim": "2026-12-26T21:17:27.186Z"
+    },
+    {
+      "id": "OQ-12",
+      "titulo": "Tempos máximos dos passos",
+      "urs": [
+        "URS-16"
+      ],
+      "inicio": "2026-12-26T21:17:27.186Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Enchimento sem água.",
+          "esperado": "AL-08 em 5 min (tolerância de 0,5 min), ciclo RETIDO.",
+          "obtido": "RETIDO, AL-08 aos 5,0 min",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:17:31.005Z"
+        },
+        {
+          "n": 2,
+          "acao": "Dosagem sem subida da condutividade.",
+          "esperado": "AL-12 em 15 min (tolerância de 0,5 min), ciclo RETIDO.",
+          "obtido": "RETIDO, AL-12 aos 15,0 min",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:17:36.713Z"
+        },
+        {
+          "n": 3,
+          "acao": "Aquecimento sem vapor.",
+          "esperado": "AL-06 em 25 min (tolerância de 0,5 min), ciclo RETIDO.",
+          "obtido": "RETIDO, AL-06 aos 25,0 min",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:17:46.529Z"
+        },
+        {
+          "n": 4,
+          "acao": "Drenagem com nível parado em 50 L.",
+          "esperado": "AL-13 em 15 min (tolerância de 0,5 min), ciclo RETIDO.",
+          "obtido": "RETIDO, AL-13 aos 15,0 min",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:17:58.652Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:17:58.652Z"
+    },
+    {
+      "id": "OQ-13",
+      "titulo": "Queda do controlador durante o ciclo",
+      "urs": [
+        "URS-07",
+        "URS-17"
+      ],
+      "inicio": "2026-12-26T21:17:58.652Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Durante o contato, matar o processo do Node-RED e religar.",
+          "esperado": "Estado INTERROMPIDO, AL-14 e saídas desligadas.",
+          "obtido": "INTERROMPIDO, AL-14, saídas desligadas",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:05.617Z"
+        },
+        {
+          "n": 2,
+          "acao": "Aguardar 2 min de processo e pedir retomada.",
+          "esperado": "Não retoma sozinho e o pedido é recusado.",
+          "obtido": "409: Não há ciclo retido. INTERROMPIDO",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:06.466Z"
+        },
+        {
+          "n": 3,
+          "acao": "Ler o relatório do ciclo interrompido.",
+          "esperado": "REPROVADO, íntegro, com o motivo. Trilha íntegra.",
+          "obtido": "REPROVADO: Interrupção do controlador durante o ciclo. Trilha íntegra",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:06.520Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:18:06.520Z"
+    },
+    {
+      "id": "OQ-14",
+      "titulo": "Reconhecimento de alarme e retomada",
+      "urs": [
+        "URS-18"
+      ],
+      "inicio": "2026-12-26T21:18:06.520Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Provocar AL-10 e pedir retomada sem reconhecer.",
+          "esperado": "Recusado (409).",
+          "obtido": "409: Há alarme não reconhecido",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:10.184Z"
+        },
+        {
+          "n": 2,
+          "acao": "Reconhecer e pedir retomada com a causa presente.",
+          "esperado": "Recusado (409), alarme continua visível.",
+          "obtido": "409: Causa ainda presente: AL-10. Alarmes: AL-10",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:10.491Z"
+        },
+        {
+          "n": 3,
+          "acao": "Corrigir a causa e retomar.",
+          "esperado": "Aceito, ciclo EM_CICLO.",
+          "obtido": "200, EM_CICLO",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:10.886Z"
+        },
+        {
+          "n": 4,
+          "acao": "Com o ciclo retido por AL-10 já reconhecido, provocar falha de sinal em TT-102.",
+          "esperado": "AL-02 anunciado mesmo com o ciclo retido.",
+          "obtido": "Alarmes: AL-10. Causas presentes: AL-02,AL-10",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:18:11.786Z"
+        },
+        {
+          "n": 5,
+          "acao": "Em circulação, provocar AL-04 com nível de 20 L, reconhecer e pedir retomada com o nível ainda baixo.",
+          "esperado": "Recusado (409).",
+          "obtido": "200: retomada aceita",
+          "resultado": "FALHA",
+          "data": "2026-12-26T21:18:15.485Z"
+        }
+      ],
+      "resultado": "REPROVADO",
+      "fim": "2026-12-26T21:18:15.485Z"
+    },
+    {
+      "id": "OQ-15",
+      "titulo": "Matriz de permissões",
+      "urs": [
+        "URS-19"
+      ],
+      "inicio": "2026-12-26T21:18:15.485Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Chamar cada comando sem login.",
+          "esperado": "Todos recusados (401).",
+          "obtido": "Códigos: 401, 401, 401, 401, 401, 401, 401, 401, 401",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:15.897Z"
+        },
+        {
+          "n": 2,
+          "acao": "Com operador1, chamar as nove funções.",
+          "esperado": "Permitidas apenas: iniciar, retomar, abortar, reconhecer, ciclos. As demais recusadas (403) e registradas na trilha.",
+          "obtido": "Liberadas: iniciar, retomar, abortar, reconhecer, ciclos. Negativas registradas: 4",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:15.919Z"
+        },
+        {
+          "n": 3,
+          "acao": "Com supervisor1, chamar as nove funções.",
+          "esperado": "Permitidas apenas: iniciar, retomar, abortar, reconhecer, rearmar, receita, auditoria, ciclos. As demais recusadas (403) e registradas na trilha.",
+          "obtido": "Liberadas: iniciar, retomar, abortar, reconhecer, rearmar, receita, auditoria, ciclos. Negativas registradas: 1",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:15.941Z"
+        },
+        {
+          "n": 4,
+          "acao": "Com qualidade1, chamar as nove funções.",
+          "esperado": "Permitidas apenas: auditoria, ciclos. As demais recusadas (403) e registradas na trilha.",
+          "obtido": "Liberadas: auditoria, ciclos. Negativas registradas: 7",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:15.966Z"
+        },
+        {
+          "n": 5,
+          "acao": "Com admin1, chamar as nove funções.",
+          "esperado": "Permitidas apenas: auditoria, ciclos, desbloquear. As demais recusadas (403) e registradas na trilha.",
+          "obtido": "Liberadas: auditoria, ciclos, desbloquear. Negativas registradas: 6",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:16.041Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:18:16.041Z"
+    },
+    {
+      "id": "OQ-16",
+      "titulo": "Bloqueio de usuário e expiração de sessão",
+      "urs": [
+        "URS-20"
+      ],
+      "inicio": "2026-12-26T21:18:16.041Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Errar a senha de operador1 três vezes e tentar com a correta.",
+          "esperado": "Quarta tentativa recusada (401), bloqueio na trilha.",
+          "obtido": "401, 401, 401; correta: 401 Usuário bloqueado",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:17.518Z"
+        },
+        {
+          "n": 2,
+          "acao": "Desbloquear como administrador e entrar.",
+          "esperado": "Acesso aceito (200).",
+          "obtido": "200",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:17.607Z"
+        },
+        {
+          "n": 3,
+          "acao": "Deixar a sessão parada além do limite e enviar um comando.",
+          "esperado": "Recusado (401) e expiração na trilha.",
+          "obtido": "401: Sessão inválida ou expirada",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:21.203Z"
+        },
+        {
+          "n": 4,
+          "acao": "Usar a sessão a cada 1,5 s por 6 s.",
+          "esperado": "A sessão em uso não expira.",
+          "obtido": "200, 200, 200, 200",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:27.257Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:18:27.257Z"
+    },
+    {
+      "id": "OQ-17",
+      "titulo": "Alteração de receita",
+      "urs": [
+        "URS-21",
+        "URS-22"
+      ],
+      "inicio": "2026-12-26T21:18:27.269Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Enviar valores nos limites e fora deles: 9,9; 10; 30; 30,1 min.",
+          "esperado": "9,9 e 30,1 recusados (422), 10 e 30 aceitos (200).",
+          "obtido": "422, 200, 200, 422",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:27.474Z"
+        },
+        {
+          "n": 2,
+          "acao": "Enviar sem motivo, com senha errada, com texto no lugar do número e com parâmetro inexistente.",
+          "esperado": "Recusados: 422, 401, 422, 422.",
+          "obtido": "422, 401, 422, 422",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:27.598Z"
+        },
+        {
+          "n": 3,
+          "acao": "Pedir temperatura mínima de 78 °C com setpoint de 75 °C.",
+          "esperado": "Recusado (422) por incoerência.",
+          "obtido": "422: Temperatura mínima precisa ficar ao menos 2 °C abaixo do setpoint",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:27.631Z"
+        },
+        {
+          "n": 4,
+          "acao": "Alterar o contato alcalino para 12 min e conferir a trilha.",
+          "esperado": "Nova versão. Trilha com usuário, data, de, para e motivo.",
+          "obtido": "Versão 4, supervisor1, de 30 para 12, motivo \"Ensaio OQ-17\"",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:27.668Z"
+        },
+        {
+          "n": 5,
+          "acao": "Executar o ciclo com a nova receita e tentar alterá-la durante o ciclo.",
+          "esperado": "Alteração recusada (409). O contato executado é de 12 min com a versão correta no relatório.",
+          "obtido": "409: Receita bloqueada durante o ciclo. Contato de 12,0 min, receita versão 4",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:44.610Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:18:44.610Z"
+    },
+    {
+      "id": "OQ-18",
+      "titulo": "Trilha de auditoria",
+      "urs": [
+        "URS-22"
+      ],
+      "inicio": "2026-12-26T21:18:44.610Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Conferir campos e encadeamento de todos os registros.",
+          "esperado": "Usuário, ação, data UTC e sequência em todos. Trilha íntegra.",
+          "obtido": "9 registros, trilha íntegra",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:46.030Z"
+        },
+        {
+          "n": 2,
+          "acao": "Tentar POST, PUT e DELETE na rota da trilha com o administrador.",
+          "esperado": "Rotas inexistentes (404), trilha igual.",
+          "obtido": "404, 404, 404",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:46.081Z"
+        },
+        {
+          "n": 3,
+          "acao": "Trocar o usuário de um registro no arquivo.",
+          "esperado": "Violação detectada na posição alterada.",
+          "obtido": "{\"integra\":false,\"falhaEm\":5}",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:46.083Z"
+        },
+        {
+          "n": 4,
+          "acao": "Apagar um registro do meio.",
+          "esperado": "Violação detectada.",
+          "obtido": "{\"integra\":false,\"falhaEm\":7}",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:46.086Z"
+        },
+        {
+          "n": 5,
+          "acao": "Apagar os dois últimos registros, com o sistema desligado, e religar.",
+          "esperado": "Violação detectada depois da partida.",
+          "obtido": "{\"integra\":false,\"falhaEm\":9}",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:18:47.288Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:18:47.288Z"
+    },
+    {
+      "id": "OQ-19",
+      "titulo": "Relatório eletrônico do ciclo",
+      "urs": [
+        "URS-23"
+      ],
+      "inicio": "2026-12-26T21:18:47.299Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Executar um ciclo com uma retenção por AL-10 e ler o relatório.",
+          "esperado": "Contém identificação, operador, receita, versão, critérios, alarme e resultado.",
+          "obtido": "CIP-20261226-030, TQ-201, lote SIM-0001, operador1, alarmes AL-10, CONFORME",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:04.342Z"
+        },
+        {
+          "n": 2,
+          "acao": "Alterar o relatório no disco e reler pela API.",
+          "esperado": "Marcado como não íntegro.",
+          "obtido": "Alterado: íntegro = false. Original: íntegro = true",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:04.347Z"
+        },
+        {
+          "n": 3,
+          "acao": "Alterar o arquivo de tendência no disco e reler pela API.",
+          "esperado": "Marcado como não íntegro.",
+          "obtido": "Alterado: íntegro = false. Original: íntegro = true",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:04.351Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:19:04.351Z"
+    },
+    {
+      "id": "OQ-20",
+      "titulo": "Cópia e restauração dos registros",
+      "urs": [
+        "URS-25"
+      ],
+      "inicio": "2026-12-26T21:19:04.352Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Copiar a pasta de dados, subir outra instância com a cópia e comparar.",
+          "esperado": "Mesma quantidade de ciclos, todos íntegros, trilha íntegra.",
+          "obtido": "31 de 31 ciclos restaurados, 31 íntegros, trilha íntegra",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:22.733Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:19:22.733Z"
+    },
+    {
+      "id": "OQ-21",
+      "titulo": "Proteção do programa em operação",
+      "urs": [
+        "URS-26"
+      ],
+      "inicio": "2026-12-26T21:19:22.733Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Com a configuração de operação, acessar o editor e a API administrativa do Node-RED.",
+          "esperado": "Tudo indisponível (404).",
+          "obtido": "404, 404, 404, 404, 404, 404",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:24.408Z"
+        },
+        {
+          "n": 2,
+          "acao": "Chamar a rota de injeção de falhas.",
+          "esperado": "Indisponível (404), sem efeito no processo.",
+          "obtido": "404: Modo de ensaio desligado. Estado PRONTO, aceleração 1x",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:24.717Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:19:24.717Z"
+    },
+    {
+      "id": "OQ-22",
+      "titulo": "Tela da IHM",
+      "urs": [
+        "URS-27"
+      ],
+      "inicio": "2026-12-26T21:19:24.729Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Durante o contato alcalino, comparar tela e controlador.",
+          "esperado": "Estado, fase e variáveis coincidem. Textos em português.",
+          "obtido": "Tela: Em ciclo, Lavagem alcalina, 71,9 °C, 79,2 mS/cm, 180 L/min, 303 L. Controlador: 71,9 °C, 79,2 mS/cm, 180,0 L/min, 303,1 L",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:33.330Z"
+        },
+        {
+          "n": 2,
+          "acao": "Provocar falha de TT-102 e comparar a faixa de alarmes.",
+          "esperado": "AL-02 visível e TT-102 indicado como FALHA.",
+          "obtido": "Retido. AL-02 Falha de sinal: TT102. TT-102: FALHA",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:36.709Z"
+        },
+        {
+          "n": 3,
+          "acao": "Entrar pela tela como operador e reconhecer o alarme.",
+          "esperado": "Alarme marcado como reconhecido na tela e na trilha.",
+          "obtido": "AL-02 Falha de sinal: TT102 (reconhecido). Comando aceito. Registros na trilha: 1",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:19:37.927Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:19:37.927Z"
+    },
+    {
+      "id": "OQ-23",
+      "titulo": "Repetibilidade em três ciclos seguidos",
+      "urs": [
+        "URS-01",
+        "URS-07"
+      ],
+      "inicio": "2026-12-26T21:19:37.928Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Executar três ciclos seguidos com a mesma receita.",
+          "esperado": "Três CONFORMES, com diferença de duração de até 2 %.",
+          "obtido": "CONFORME, CONFORME, CONFORME. Durações: 67,7, 67,7, 67,7 min, variação de 0,1 %",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:20:30.389Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:20:30.390Z"
+    }
+  ],
+  "fim": "2026-12-26T21:20:30.516Z",
+  "resumo": {
+    "aprovados": 19,
+    "reprovados": [
+      "OQ-01",
+      "OQ-10",
+      "OQ-11",
+      "OQ-14"
+    ],
+    "naoAplicaveis": 0,
+    "passos": 88
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "CIP-20261226-030",
+  "equipamento": "TQ-201",
+  "lote": "SIM-0001",
+  "operador": "operador1",
+  "versaoSoftware": "1.0.0",
+  "receita": {
+    "versao": 4,
+    "parametros": {
+      "vazaoSP": 180,
+      "tempoPreEnxagueMin": 3,
+      "tempAlcalinaSP": 75,
+      "tempAlcalinaMin": 70,
+      "contatoAlcalinoMin": 12,
+      "tempoEnxagueIntermMin": 5,
+      "tempAcidaSP": 60,
+      "tempAcidaMin": 55,
+      "contatoAcidoMin": 5,
+      "condFinalMax": 5
+    }
+  },
+  "inicio": "2026-12-26T21:18:47.310Z",
+  "t0": 10001,
+  "aceleracao": 240,
+  "alarmes": [
+    {
+      "id": "AL-10",
+      "texto": "Painel de manobra desconectado (ZS-101)",
+      "tProcesso": 10777
+    }
+  ],
+  "criterios": {
+    "lavagemAlcalina": {
+      "contatoMin": 12,
+      "contatoRequeridoMin": 12,
+      "tempMinC": 70,
+      "limiteTempC": 70,
+      "vazaoMinLmin": 180,
+      "limiteVazaoLmin": 160,
+      "condMinmScm": 79.2,
+      "condMaxmScm": 79.2,
+      "ok": true
+    },
+    "lavagemAcida": {
+      "contatoMin": 5,
+      "contatoRequeridoMin": 5,
+      "tempMinC": 55.1,
+      "limiteTempC": 55,
+      "vazaoMinLmin": 180,
+      "limiteVazaoLmin": 160,
+      "condMinmScm": 62.8,
+      "condMaxmScm": 62.8,
+      "ok": true
+    },
+    "condFinal": {
+      "valor": 2.86,
+      "limite": 5,
+      "unidade": "uS/cm",
+      "ok": true
+    }
+  },
+  "fim": "2026-12-26T21:19:04.336Z",
+  "duracaoProcessoS": 4080.5,
+  "resultado": "CONFORME",
+  "motivo": "Todos os critérios atendidos",
+  "shaTendencia": "d6508a09f569e287302484a18b13572b971e51100efa7943c75099ba16eeba51"
+}

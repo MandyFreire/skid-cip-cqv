@@ -1,0 +1,38 @@
+26 Dec 21:13:11 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Dec 21:13:11 - [info] Node-RED version: v5.0.12
+26 Dec 21:13:11 - [info] Node.js  version: v22.24.0
+26 Dec 21:13:11 - [info] Linux 6.18.44-fc-v5705 x64 LE
+26 Dec 21:13:11 - [info] Loading palette nodes
+26 Dec 21:13:11 - [info] Settings file  : ./simulador/settings.js
+26 Dec 21:13:11 - [info] Context store  : 'default' [module=memory]
+26 Dec 21:13:11 - [info] User directory : ./simulador
+26 Dec 21:13:11 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+26 Dec 21:13:11 - [info] Flows file     : ./simulador/flows.json
+26 Dec 21:13:11 - [info] Admin UI disabled
+26 Dec 21:13:11 - [info] Server now running at http://127.0.0.1:18901
+26 Dec 21:13:11 - [warn] Using unencrypted credentials
+26 Dec 21:13:11 - [info] Starting flows
+26 Dec 21:13:11 - [info] Started flows
+26 Dec 21:18:04 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Dec 21:18:04 - [info] Node-RED version: v5.0.12
+26 Dec 21:18:04 - [info] Node.js  version: v22.24.0
+26 Dec 21:18:04 - [info] Linux 6.18.44-fc-v5705 x64 LE
+26 Dec 21:18:04 - [info] Loading palette nodes
+26 Dec 21:18:05 - [info] Settings file  : ./simulador/settings.js
+26 Dec 21:18:05 - [info] Context store  : 'default' [module=memory]
+26 Dec 21:18:05 - [info] User directory : ./simulador
+26 Dec 21:18:05 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+26 Dec 21:18:05 - [info] Flows file     : ./simulador/flows.json
+26 Dec 21:18:05 - [info] Admin UI disabled
+26 Dec 21:18:05 - [info] Server now running at http://127.0.0.1:18902
+26 Dec 21:18:05 - [warn] Using unencrypted credentials
+26 Dec 21:18:05 - [info] Starting flows
+26 Dec 21:18:05 - [info] Started flows
