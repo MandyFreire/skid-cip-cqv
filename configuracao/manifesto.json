@@ -1,17 +1,17 @@
 {
-  "versao": "1.0.0",
+  "versao": "1.0.1",
   "itens": {
-    "simulador/flows.json": "7f72d43d2f9f97936f12e0a44c92906b862ffaeac27d5d262d631299b88dea10",
+    "simulador/flows.json": "74fe2b091de6e287230da96a3075c48b5c193cc5273e7ee124471e6a91f884e0",
     "simulador/settings.js": "7c982dac5deb4b3f98933e3670299c60133ac53ddd6b1071efa929e756258cd6",
     "simulador/lib/registro.js": "a98177ad0030996f34421bb1ff0540f9ca005ef90742c9893f4cea344178c408",
     "simulador/ihm.html": "ba3eb64643241881e606b8d42701e7731af4e1f24237589a840071464753dc06",
-    "simulador/package.json": "081f5e47aafc278f69421cfeb9f4f4cff23c81e4264a92932e46fc247e610f1f",
-    "simulador/package-lock.json": "33a524af46fdfc6e6c8a944dec188b61617ff657559986639a63ca4ab173d234",
-    "simulador/src/api.js": "8aa361ac53a9fc48a66710977db3d53a28c79b85a577f1b14a767d13bfe3adf2",
-    "simulador/src/controle.js": "68057a87d52e179c484c0fbc3c9c47ddcd8c0769245e414a0ca9f5f8de627980",
-    "simulador/src/ensaio.js": "74ef985c7bde75fa468412855a2043fda15099fd0535c6486b53f54fd60721b8",
+    "simulador/package.json": "e6727a5c3cd08b01949f6de90fd5256dc2b02888cfddcc169028b238199c3a01",
+    "simulador/package-lock.json": "2653907f71e696c113c1d5a87cc0c7e7d61aef626de561b20353199dcc73d7e7",
+    "simulador/src/api.js": "5852b639a1af6f15d5f54fb175c7eac899a77736ba5d5309d2b3c22396177268",
+    "simulador/src/controle.js": "d2a7a9826059228cdbb03d182914875e4df70990007f629bebf52ba61d24be28",
+    "simulador/src/ensaio.js": "c1cc61cf8147606fa0c3dc62f08050c5b8eb22d15f53c0366f720ff1910c1030",
     "simulador/src/intertravamentos.js": "95054b91a7434449ac026f2a861df9dabd83967553c24a9ed03c079e1c516bcb",
-    "simulador/src/partida.js": "888495cda3a862637dede6d58af6ab26f39c79b7334bce96b668adcf3f24d042",
+    "simulador/src/partida.js": "e22b2fcd0db2045cdbf852ae35d24e3bd8330024a264caef61e4f31a60dd1e05",
     "simulador/src/planta.js": "700d72e3eae4c01a8908dbd1f35ce2d3921a096a297b4c3af94a4039986df9da",
     "simulador/src/relogio.js": "44b33d01d3a6ed9b17da8a385371594a7d354cc80b1e33e947c6d42b962ce804"
   }

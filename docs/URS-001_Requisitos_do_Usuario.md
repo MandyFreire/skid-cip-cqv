@@ -78,6 +78,12 @@ A criticidade considera o efeito na qualidade do produto, na segurança de pesso
 
 Tubo sanitário de 2 polegadas com diâmetro interno de 47,5 mm tem área de 1,772 × 10⁻³ m². A 1,5 m/s, a vazão é 159,5 L/min, arredondada para 160 L/min.
 
+## Histórico
+
+| Versão | Mudança |
+|---|---|
+| 1.0 | Primeira versão |
+
 ## Aprovação
 
 | Função | Nome | Assinatura | Data |

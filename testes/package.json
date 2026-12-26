@@ -1,6 +1,6 @@
 {
   "name": "ensaios-skid-cip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Execucao automatizada dos protocolos IQ-001 e OQ-001",
   "scripts": { "iq": "node executar.js iq", "oq": "node executar.js oq" },

@@ -112,6 +112,12 @@ Requisitos: URS-28.
 
 Não aplicável. Instrumentos virtuais. Em um skid físico, este item exige certificado de calibração vigente de FT-101, TT-101, TT-102, CT-101, CT-102, LT-101 e PT-101.
 
+## Histórico
+
+| Versão | Mudança |
+|---|---|
+| 1.0 | Primeira versão |
+
 ## Aprovação
 
 | Função | Nome | Assinatura | Data |

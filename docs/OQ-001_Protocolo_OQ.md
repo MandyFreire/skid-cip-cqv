@@ -2,7 +2,7 @@
 
 | Código | Versão | Sistema | Responsável |
 |---|---|---|---|
-| OQ-001 | 1.0 | Skid CIP simulado | Amanda Freire |
+| OQ-001 | 1.1 | Skid CIP simulado | Amanda Freire |
 
 > Projeto de portfólio com processo e instrumentos simulados. Não é um sistema em uso GMP, não houve revisão por uma unidade da qualidade e nenhum campo de assinatura foi preenchido.
 
@@ -22,7 +22,7 @@ Verificar que o skid opera conforme a FS-001 em condição normal, nos limites e
 3. Um caso é aprovado quando todos os passos passam. Falha abre desvio.
 4. A evidência fica em `evidencias/NOME/`, com SHA-256 de cada arquivo.
 
-Tempos de resposta são medidos em tempo de processo, com resolução de 0,5 s. Falhas são injetadas pela rota de ensaio e ficam na trilha de auditoria.
+Tempos de resposta são medidos em tempo de processo, com resolução de 0,5 s, a partir do instante de processo devolvido pela rota de ensaio. Falhas são injetadas pela rota de ensaio e ficam na trilha de auditoria.
 
 ## 4. Casos
 
@@ -182,6 +182,7 @@ Requisitos: URS-18.
 | 3 | Corrigir a causa e retomar. | Aceito, ciclo EM_CICLO. |
 | 4 | Com o ciclo retido por AL-10 já reconhecido, provocar falha de sinal em TT-102. | AL-02 anunciado mesmo com o ciclo retido. |
 | 5 | Em circulação, provocar AL-04 com nível de 20 L, reconhecer e pedir retomada com o nível ainda baixo. | Recusado (409). |
+| 6 | Com AL-02 de TT-102 já reconhecido, levar também CT-101 a falha. | Novo AL-02, sem reconhecimento, com os dois instrumentos. |
 
 ### OQ-15 Matriz de permissões
 
@@ -276,6 +277,13 @@ Requisitos: URS-01, URS-07.
 | Passo | Ação | Resultado esperado |
 |---|---|---|
 | 1 | Executar três ciclos seguidos com a mesma receita. | Três CONFORMES, com diferença de duração de até 2 %. |
+
+## Histórico
+
+| Versão | Mudança |
+|---|---|
+| 1.0 | Primeira versão |
+| 1.1 | CC-001: passo OQ-14.6 incluído e medição do tempo de resposta corrigida |
 
 ## Aprovação
 

@@ -6,12 +6,13 @@ const path = require('path');
 const crypto = require('crypto');
 const SIM = path.join(__dirname, '..', 'simulador');
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-let porta = 18900;
+let porta = 20000 + (process.pid % 2000) * 20; // faixa própria de cada execução
 
 class Bancada {
   constructor(opc = {}) {
     this.opc = { ensaio: true, aceleracao: 240, ...opc };
     this.dir = opc.dir || fs.mkdtempSync(path.join(os.tmpdir(), 'cip-'));
+    this.usr = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-'));
     this.senhas = opc.senhas || {};
     this.tokens = {};
     this.log = '';
@@ -30,7 +31,7 @@ class Bancada {
     this.url = `http://127.0.0.1:${this.porta}`;
     const env = { ...process.env, PORT: String(this.porta), CIP_DADOS: this.dir, CIP_ENSAIO: this.opc.ensaio ? '1' : '0', CIP_ACELERACAO: String(this.opc.aceleracao), CIP_EDITOR: '0', NODE_ENV: 'production' };
     if (this.opc.sessaoMin) env.CIP_SESSAO_MIN = String(this.opc.sessaoMin);
-    this.proc = spawn(process.execPath, [path.join(SIM, 'node_modules/node-red/red.js'), '--settings', path.join(SIM, 'settings.js'), '--userDir', SIM, path.join(SIM, 'flows.json')], { cwd: SIM, env });
+    this.proc = spawn(process.execPath, [path.join(SIM, 'node_modules/node-red/red.js'), '--settings', path.join(SIM, 'settings.js'), '--userDir', this.usr, path.join(SIM, 'flows.json')], { cwd: SIM, env });
     this.proc.stdout.on('data', (d) => { this.log += d; });
     this.proc.stderr.on('data', (d) => { this.log += d; });
     for (let i = 0; i < 200; i++) {

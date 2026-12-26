@@ -72,6 +72,12 @@ Em uma empresa, as funções abaixo pertencem a pessoas diferentes. Aqui não ho
 | Engenharia e automação | Especificação, construção e execução |
 | Garantia da qualidade | Aprova protocolos, desvios e relatório final |
 
+## Histórico
+
+| Versão | Mudança |
+|---|---|
+| 1.0 | Primeira versão |
+
 ## Aprovação
 
 | Função | Nome | Assinatura | Data |

@@ -75,6 +75,7 @@ if (acao === 'iniciar') {
     global.get('planta').vazaoSP = ctl.receita.parametros.vazaoSP;
     Object.assign(ctl, { estado: 'EM_CICLO', statusEquipamento: 'EM_LIMPEZA', fase: 0, passo: 'ENXAGUAR', tPasso: 0, tContato: 0, tEstavel: 0, tVazaoBaixa: 0, integral: 0, escorvado: false, enchendo: false, alarmes: [] });
     reg.auditar(ses.nome, 'CICLO_INICIADO', { ciclo: ctl.ciclo.id, equipamento: ctl.ciclo.equipamento, lote: ctl.ciclo.lote, receita: ctl.receita.versao });
+    reg.auditar('sistema', 'FASE_INICIADA', { ciclo: ctl.ciclo.id, fase: 'PRE_ENXAGUE', tProcesso: ctl.t });
     reg.gravarCicloAtivo(ctl.ciclo);
     return responder(200, { ok: true, ciclo: ctl.ciclo.id });
 }
@@ -90,6 +91,9 @@ if (acao === 'retomar') {
     // O tempo de contato e o de enxágue recomeçam do zero: a exposição precisa ser contínua.
     Object.assign(ctl, { estado: 'EM_CICLO', tPasso: 0, tContato: 0, tEstavel: 0, tVazaoBaixa: 0, integral: 0, alarmes: [] });
     if (ctl.passo === 'CONTATO') ctl.passo = 'AQUECER';
+    // No enxágue, a retomada enche o tanque antes de religar a bomba.
+    if (ctl.passo === 'ENXAGUAR') ctl.escorvado = false;
+    ctl.sinalAnunciado = [];
     ctl.tValv = {};
     reg.auditar(ses.nome, 'CICLO_RETOMADO', { ciclo: ctl.ciclo.id, fase: ctl.nomeFase, passo: ctl.passo });
     return responder(200, { ok: true });

@@ -30,9 +30,13 @@ const tela = (caso) => ({
 (async () => {
   fs.mkdirSync(saida, { recursive: true });
   const rel = { execucao: exec, protocolo: tipo === 'iq' ? 'IQ-001' : 'OQ-001', versaoSoftware: require(path.join(SIM, 'package.json')).version, shaFluxo: sha(path.join(SIM, 'flows.json')), commit: git('rev-parse', '--short', 'HEAD'), alteracoesPendentes: !!git('status', '--porcelain', '--', 'simulador', 'testes'), node: process.version, inicio: new Date().toISOString(), casos: [] };
+  // Grupos independentes, cada um com o próprio Node-RED e a própria pasta de dados
+  const GRUPOS = tipo === 'iq' ? 1 : 4;
+  const fila = [...casos];
+  await Promise.all(Array.from({ length: GRUPOS }, async (_, g) => {
   let comum;
-  for (const c of casos) {
-    const r = { id: c.id, titulo: c.titulo, urs: c.urs, inicio: new Date().toISOString(), passos: [] };
+  for (let c = fila.shift(); c; c = fila.shift()) {
+    const r = { id: c.id, titulo: c.titulo, urs: c.urs, grupo: g + 1, inicio: new Date().toISOString(), passos: [] };
     if (c.naoAplicavel) { r.resultado = 'N/A'; r.justificativa = c.naoAplicavel; r.fim = r.inicio; rel.casos.push(r); console.log(`${c.id} N/A`); continue; }
     const propria = !!(c.bancada || c.isolado);
     const b = propria ? await new Bancada(c.bancada).ligar() : (comum ||= await new Bancada(tipo === 'iq' ? { ensaio: false, aceleracao: 1 } : {}).ligar());
@@ -47,7 +51,9 @@ const tela = (caso) => ({
     if (m.id && fs.existsSync(path.join(b.dir, 'ciclos', m.id + '.csv'))) for (const x of ['.csv', '.json']) { const o = path.join(b.dir, 'ciclos', m.id + x); if (fs.existsSync(o)) fs.copyFileSync(o, path.join(saida, `${c.id}_${m.id}${x}`)); }
     if (propria) { fs.copyFileSync(path.join(b.dir, 'auditoria.jsonl'), path.join(saida, `${c.id}_auditoria.jsonl`)); await b.desligar(); }
   }
-  if (comum) { fs.copyFileSync(path.join(comum.dir, 'auditoria.jsonl'), path.join(saida, 'auditoria.jsonl')); fs.writeFileSync(path.join(saida, 'node-red.log.txt'), comum.log.replaceAll(RAIZ, '.')); await comum.desligar(); }
+  if (comum) { fs.copyFileSync(path.join(comum.dir, 'auditoria.jsonl'), path.join(saida, `grupo${g + 1}_auditoria.jsonl`)); fs.writeFileSync(path.join(saida, `grupo${g + 1}_node-red.log.txt`), comum.log.replaceAll(RAIZ, '.')); await comum.desligar(); }
+  }));
+  rel.casos.sort((a, b) => a.id.localeCompare(b.id));
   if (navegador) await navegador.close();
   rel.fim = new Date().toISOString();
   rel.resumo = { aprovados: rel.casos.filter((c) => c.resultado === 'APROVADO').length, reprovados: rel.casos.filter((c) => c.resultado === 'REPROVADO').map((c) => c.id), naoAplicaveis: rel.casos.filter((c) => c.resultado === 'N/A').length, passos: rel.casos.reduce((a, c) => a + c.passos.length, 0) };

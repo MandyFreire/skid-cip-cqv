@@ -6,7 +6,7 @@ global.set('planta', { V: 0, na: 0, ac: 0, lna: 0, lac: 0, T: 22, Tenvio: 22, Tr
 global.set('entradas', { mA: { FT101: 4, TT101: 6.9, TT102: 6.9, CT101: 4, CT102: 4.2, LT101: 4, PT101: 4 }, posicao: { V101: 0, V104: 0, V105: 0, V106: 0 }, emergencia: false, painelConectado: true });
 const ctl = {
     estado: 'PRONTO', statusEquipamento: 'SUJO', t: 0, tPasso: 0, tContato: 0, tEstavel: 0, tVazaoBaixa: 0, integral: 0,
-    tFalha: {}, tValv: {}, falhaSinal: [], sinais: {}, alarmes: [], causasPresentes: [], intertravamentos: [], fase: 0, passo: null, ciclo: null, ultimoCiclo: null
+    tFalha: {}, tValv: {}, falhaSinal: [], sinalAnunciado: [], sinais: {}, alarmes: [], causasPresentes: [], intertravamentos: [], fase: 0, passo: null, ciclo: null, ultimoCiclo: null
 };
 reg.auditar('sistema', 'CONTROLADOR_INICIADO', { versao: global.get('versao') });
 const c = reg.cicloAtivo();

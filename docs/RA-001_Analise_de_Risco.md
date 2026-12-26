@@ -82,6 +82,12 @@ O controle reduz a ocorrência ou melhora a detecção. A severidade não muda. 
 
 R-06, desvio de calibração dentro da faixa, não pode ser tratado por software sem um segundo instrumento. No simulador ele é aceito. Em um skid real, exige calibração periódica e critério de comparação entre TT-101 e TT-102 antes da liberação.
 
+## Histórico
+
+| Versão | Mudança |
+|---|---|
+| 1.0 | Primeira versão |
+
 ## Aprovação
 
 | Função | Nome | Assinatura | Data |

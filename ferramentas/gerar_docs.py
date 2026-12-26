@@ -20,9 +20,18 @@ def tabela(cab, linhas):
     return "\n".join(["| " + " | ".join(cab) + " |", "|" + "---|" * len(cab)] + ["| " + " | ".join(map(f, l)) + " |" for l in linhas]) + "\n"
 
 
-def doc(cod, nome, titulo, corpo, versao="1.0"):
+HISTORICO = {
+    "FS-001": [["1.0", "Primeira versão"], ["1.1", "CC-001: sinal inválido (FS-12) e alarmes com o ciclo retido (FS-16)"]],
+    "OQ-001": [["1.0", "Primeira versão"], ["1.1", "CC-001: passo OQ-14.6 incluído e medição do tempo de resposta corrigida"]],
+}
+
+
+def doc(cod, nome, titulo, corpo):
+    hist = HISTORICO.get(cod, [["1.0", "Primeira versão"]])
+    versao = hist[-1][0]
     cab = f"# {cod} {titulo}\n\n" + tabela(["Código", "Versão", "Sistema", "Responsável"], [[cod, versao, "Skid CIP simulado", "Amanda Freire"]]) + "\n" + AVISO
-    fim = "\n## Aprovação\n\n" + tabela(["Função", "Nome", "Assinatura", "Data"], [["Elaboração", "", "", ""], ["Revisão técnica", "", "", ""], ["Garantia da qualidade", "", "", ""]])
+    fim = "\n## Histórico\n\n" + tabela(["Versão", "Mudança"], hist)
+    fim += "\n## Aprovação\n\n" + tabela(["Função", "Nome", "Assinatura", "Data"], [["Elaboração", "", "", ""], ["Revisão técnica", "", "", ""], ["Garantia da qualidade", "", "", ""]])
     (DOCS / f"{cod}_{nome}.md").write_text(cab + "\n" + corpo.strip() + "\n" + fim)
     print("docs/" + f"{cod}_{nome}.md")
 
@@ -210,7 +219,7 @@ R-06, desvio de calibração dentro da faixa, não pode ser tratado por software
                   "- IQ executada sem falha aberta na mesma versão do software.\n- Versão identificada por SHA-256 em `configuracao/manifesto.json`.\n")
         corpo += f"\n## 3. Execução e aceitação\n\n1. Rodar `node executar.js {tipo} --exec NOME` na pasta `testes/`. O nome da execução não pode repetir.\n2. Cada passo compara o obtido com o esperado e grava PASSA ou FALHA.\n3. Um caso é aprovado quando todos os passos passam. Falha abre desvio.\n4. A evidência fica em `evidencias/NOME/`, com SHA-256 de cada arquivo.\n"
         if tipo == "oq":
-            corpo += "\nTempos de resposta são medidos em tempo de processo, com resolução de 0,5 s. Falhas são injetadas pela rota de ensaio e ficam na trilha de auditoria.\n"
+            corpo += "\nTempos de resposta são medidos em tempo de processo, com resolução de 0,5 s, a partir do instante de processo devolvido pela rota de ensaio. Falhas são injetadas pela rota de ensaio e ficam na trilha de auditoria.\n"
         corpo += "\n## 4. Casos\n"
         for c in cs:
             corpo += f"\n### {c['id']} {c['titulo']}\n\nRequisitos: {', '.join(c['urs'])}.\n\n"

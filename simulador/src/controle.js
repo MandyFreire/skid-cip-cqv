@@ -17,6 +17,8 @@ for (const tag in ESCALA) {
 ctl.t += DT;
 ctl.sinais = s;
 ctl.falhaSinal = falhaSinal;
+// Um sinal fora da faixa elétrica não vale como medição, mesmo antes de completar os 2 s do diagnóstico.
+const valido = (...tags) => tags.every((t) => ctl.tFalha[t] === 0);
 
 const P = ctl.receita ? ctl.receita.parametros : null;
 const VAZAO_MIN = 160, NIVEL_LAVAGEM = 300, NIVEL_BAIXO = 30, NIVEL_ALTO = 450, TEMP_ALTA = 85;
@@ -57,8 +59,9 @@ ctl.encerrar = encerrar;
 const causas = {
     'AL-01': ent.emergencia,
     'AL-02': falhaSinal.length > 0,
-    'AL-05': s.TT101 > TEMP_ALTA,
-    'AL-09': s.LT101 > NIVEL_ALTO,
+    'AL-04': !!ctl.ciclo && ['DOSAR', 'AQUECER', 'CONTATO'].includes(ctl.passo) && valido('LT101') && s.LT101 < NIVEL_BAIXO,
+    'AL-05': valido('TT101') && s.TT101 > TEMP_ALTA,
+    'AL-09': valido('LT101') && s.LT101 > NIVEL_ALTO,
     'AL-10': !ent.painelConectado
 };
 for (const a of ctl.alarmes) if (!causas[a.id]) a.normalizado = a.reconhecido;
@@ -71,10 +74,17 @@ if (causas['AL-01'] && ctl.estado !== 'EMERGENCIA') {
     ctl.estado = 'EMERGENCIA';
 }
 const operando = ctl.estado === 'EM_CICLO';
-if (causas['AL-02'] && operando) alarme('AL-02', 'Falha de sinal: ' + falhaSinal.join(', '));
-if (causas['AL-05'] && operando) alarme('AL-05', 'Temperatura de envio alta (TT-101 > 85 °C)');
-if (causas['AL-09'] && operando) alarme('AL-09', 'Nível alto no tanque T-101');
-if (causas['AL-10'] && operando) alarme('AL-10', 'Painel de manobra desconectado (ZS-101)');
+// Com o ciclo retido, as condições continuam sendo anunciadas. Um novo instrumento em falha gera novo AL-02.
+const comCiclo = !!ctl.ciclo;
+if (!causas['AL-02']) ctl.sinalAnunciado = [];
+else if (comCiclo && falhaSinal.some((t) => !ctl.sinalAnunciado.includes(t))) {
+    ctl.alarmes = ctl.alarmes.filter((a) => a.id !== 'AL-02');
+    ctl.sinalAnunciado = [...falhaSinal];
+    alarme('AL-02', 'Falha de sinal: ' + falhaSinal.join(', '));
+}
+if (causas['AL-05'] && comCiclo) alarme('AL-05', 'Temperatura de envio alta (TT-101 > 85 °C)');
+if (causas['AL-09'] && comCiclo) alarme('AL-09', 'Nível alto no tanque T-101');
+if (causas['AL-10'] && comCiclo) alarme('AL-10', 'Painel de manobra desconectado (ZS-101)');
 
 // Discordância entre comando e posição das válvulas por mais de 5 s
 for (const v of ['V101', 'V104', 'V105', 'V106']) {
@@ -87,13 +97,13 @@ for (const v of ['V101', 'V104', 'V105', 'V106']) {
 if (ctl.estado === 'EM_CICLO') {
     const nome = FASES[ctl.fase], c = ctl.ciclo;
     ctl.tPasso += DT;
-    const vazaoOk = s.FT101 >= VAZAO_MIN;
+    const vazaoOk = valido('FT101') && s.FT101 >= VAZAO_MIN;
     const minutos = (m) => m * 60;
     const circular = (destino) => {
         out.P101 = 1; out[destino] = 1;
         ctl.tVazaoBaixa = vazaoOk ? 0 : ctl.tVazaoBaixa + DT;
         if (ctl.tVazaoBaixa >= 30) alarme('AL-03', 'Vazão de envio abaixo de 160 L/min por 30 s');
-        if (s.LT101 < NIVEL_BAIXO) alarme('AL-04', 'Nível baixo no tanque T-101, bomba P-101 desligada');
+        if (valido('LT101') && s.LT101 < NIVEL_BAIXO) alarme('AL-04', 'Nível baixo no tanque T-101, bomba P-101 desligada');
     };
     const reporNivel = () => {
         if (s.LT101 < 200) ctl.enchendo = true;
@@ -117,7 +127,7 @@ if (ctl.estado === 'EM_CICLO') {
                 if (nome === 'PRE_ENXAGUE' && ctl.tContato >= minutos(P.tempoPreEnxagueMin)) passo('DRENAR');
                 if (nome === 'ENXAGUE_INTERMEDIARIO' && ctl.tContato >= minutos(P.tempoEnxagueIntermMin)) passo('DRENAR');
                 if (nome === 'ENXAGUE_FINAL') {
-                    ctl.tEstavel = vazaoOk && s.CT102 <= P.condFinalMax ? ctl.tEstavel + DT : 0;
+                    ctl.tEstavel = vazaoOk && valido('CT102') && s.CT102 <= P.condFinalMax ? ctl.tEstavel + DT : 0;
                     if (ctl.tEstavel >= 60) {
                         c.criterios.condFinal = { valor: +s.CT102.toFixed(2), limite: P.condFinalMax, unidade: 'uS/cm', ok: true };
                         passo('DRENAR');
@@ -140,13 +150,13 @@ if (ctl.estado === 'EM_CICLO') {
             if (ctl.tPasso > 900) alarme('AL-12', 'Tempo máximo de dosagem excedido');
         } else if (ctl.passo === 'AQUECER') {
             circular('V104'); aquecer(sp);
-            if (s.TT102 >= tMin && s.CT101 >= L.min && s.CT101 <= L.max && vazaoOk) {
+            if (valido('TT102', 'CT101') && s.TT102 >= tMin && s.CT101 >= L.min && s.CT101 <= L.max && vazaoOk) {
                 passo('CONTATO');
                 ctl.extremos = { tMin: 999, vMin: 999, cMin: 999, cMax: 0 };
             } else if (ctl.tPasso > minutos(25)) alarme('AL-06', 'Tempo máximo de aquecimento excedido');
         } else if (ctl.passo === 'CONTATO') {
             circular('V104'); aquecer(sp);
-            const ok = s.TT102 >= tMin && s.CT101 >= L.min && s.CT101 <= L.max && vazaoOk;
+            const ok = valido('TT102', 'CT101') && s.TT102 >= tMin && s.CT101 >= L.min && s.CT101 <= L.max && vazaoOk;
             ctl.contando = ok;
             if (ok) {
                 const e = ctl.extremos;

@@ -14,8 +14,8 @@ const FASES = ['PRE_ENXAGUE', 'ALCALINA', 'ENXAGUE_INTERMEDIARIO', 'ACIDA', 'ENX
 // Injeta a falha em velocidade real e mede o tempo de processo até a condição
 async function reacao(b, falhas, cond, descricao, aceleracao = 1, limiteS = 60) {
   await b.acelerar(aceleracao);
-  const t0 = (await b.estado()).t;
-  await b.falha(falhas);
+  await espera(250); // termina o lote de passos ainda na aceleração anterior
+  const t0 = (await b.falha(falhas)).tProcesso;
   const e = await b.ate(cond, descricao, limiteS);
   return { e, dt: e.t - t0 };
 }
@@ -134,6 +134,7 @@ module.exports = [
   P('Corrigir a causa e retomar.', 'Aceito, ciclo EM_CICLO.', async (b) => { await b.limpar(); await espera(300); const r = await b.cmd('retomar'); const e = await b.estado(); return R(r.cod === 200 && e.estado === 'EM_CICLO', `${r.cod}, ${e.estado}`); }),
   P('Com o ciclo retido por AL-10 já reconhecido, provocar falha de sinal em TT-102.', 'AL-02 anunciado mesmo com o ciclo retido.', async (b) => { await b.falha({ painel_solto: true }); await b.ate((e) => e.estado === 'RETIDO', 'retido'); await b.cmd('reconhecer'); await b.falha({ mA_TT102: 3.5 }); await espera(800); const e = await b.estado(); return R(alarmou(e, 'AL-02'), `Alarmes: ${e.alarmes.map((a) => a.id)}. Causas presentes: ${e.causasPresentes}`); }),
   P('Em circulação, provocar AL-04 com nível de 20 L, reconhecer e pedir retomada com o nível ainda baixo.', 'Recusado (409).', async (b) => { await b.iniciarAte('ALCALINA', 'AQUECER'); await b.falha({ fixo_LT101: 20 }); await b.ate((e) => e.estado === 'RETIDO', 'retido'); await b.cmd('reconhecer'); const r = await b.cmd('retomar'); return R(r.cod === 409, `${r.cod}: ${r.json.erro || 'retomada aceita'}`); }),
+  P('Com AL-02 de TT-102 já reconhecido, levar também CT-101 a falha.', 'Novo AL-02, sem reconhecimento, com os dois instrumentos.', async (b) => { await b.iniciarAte('ALCALINA', 'AQUECER'); await b.falha({ mA_TT102: 3.5 }); await b.ate((e) => e.estado === 'RETIDO', 'retido'); await b.cmd('reconhecer'); await b.falha({ mA_CT101: 3.5 }); await espera(800); const a = (await b.estado()).alarmes.find((x) => x.id === 'AL-02'); return R(a && !a.reconhecido && /TT102/.test(a.texto) && /CT101/.test(a.texto), a ? `${a.texto}, ${a.reconhecido ? 'reconhecido' : 'sem reconhecimento'}` : 'AL-02 ausente'); }),
 ]},
 { id: 'OQ-15', titulo: 'Matriz de permissões', urs: ['URS-19'], passos: [
   P('Chamar cada comando sem login.', 'Todos recusados (401).', async (b) => { await b.preparar(); const c = []; for (const a of ['iniciar', 'retomar', 'abortar', 'reconhecer', 'rearmar']) c.push((await b.http('POST', '/api/comando', { acao: a })).cod); for (const [me, r] of [['GET', '/api/auditoria'], ['GET', '/api/ciclos'], ['POST', '/api/receita'], ['POST', '/api/usuarios/desbloquear']]) c.push((await b.http(me, r, me === 'POST' ? {} : undefined)).cod); return R(c.every((x) => x === 401), `Códigos: ${c.join(', ')}`); }),
