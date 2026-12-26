@@ -1,0 +1,5 @@
+node_modules/
+simulador/dados/
+simulador/.*
+*.log
+.DS_Store

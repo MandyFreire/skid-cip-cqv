@@ -1,0 +1,67 @@
+{
+  "id": "CIP-20261226-004",
+  "equipamento": "TQ-201",
+  "lote": "SIM-0001",
+  "operador": "operador1",
+  "versaoSoftware": "1.0.0",
+  "receita": {
+    "versao": 1,
+    "parametros": {
+      "vazaoSP": 180,
+      "tempoPreEnxagueMin": 3,
+      "tempAlcalinaSP": 75,
+      "tempAlcalinaMin": 70,
+      "contatoAlcalinoMin": 10,
+      "tempoEnxagueIntermMin": 5,
+      "tempAcidaSP": 60,
+      "tempAcidaMin": 55,
+      "contatoAcidoMin": 5,
+      "condFinalMax": 5
+    }
+  },
+  "inicio": "2026-12-26T21:04:16.998Z",
+  "t0": 9554,
+  "aceleracao": 240,
+  "alarmes": [
+    {
+      "id": "AL-07",
+      "texto": "Condutividade do enxágue final não atingida em 30 min",
+      "tProcesso": 14751
+    }
+  ],
+  "criterios": {
+    "lavagemAlcalina": {
+      "contatoMin": 10,
+      "contatoRequeridoMin": 10,
+      "tempMinC": 70,
+      "limiteTempC": 70,
+      "vazaoMinLmin": 180,
+      "limiteVazaoLmin": 160,
+      "condMinmScm": 79.2,
+      "condMaxmScm": 79.2,
+      "ok": true
+    },
+    "lavagemAcida": {
+      "contatoMin": 5,
+      "contatoRequeridoMin": 5,
+      "tempMinC": 55.1,
+      "limiteTempC": 55,
+      "vazaoMinLmin": 180,
+      "limiteVazaoLmin": 160,
+      "condMinmScm": 62.8,
+      "condMaxmScm": 62.8,
+      "ok": true
+    },
+    "condFinal": {
+      "valor": 4,
+      "limite": 5,
+      "unidade": "uS/cm",
+      "ok": true
+    }
+  },
+  "fim": "2026-12-26T21:04:44.147Z",
+  "duracaoProcessoS": 5316,
+  "resultado": "REPROVADO",
+  "motivo": "Abortado: Ensaio OQ-04",
+  "shaTendencia": "c354424fed2255e858f083bbe54d4082c860f88109e6fdfb951321568a7c23d7"
+}

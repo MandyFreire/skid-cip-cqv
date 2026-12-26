@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skid CIP</title>
+<style>
+:root{--fundo:#d9dcde;--painel:#eceeef;--linha:#9aa3a8;--texto:#22292d;--suave:#5b666c;--ativo:#1c5d86;--alarme:#b3261e;--aviso:#c98500}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.4 "Segoe UI",Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:10px 18px;background:var(--painel);border-bottom:1px solid var(--linha)}
+h1{font-size:18px;margin:0}header span b{font-size:16px}
+#faixa{padding:8px 18px;min-height:38px;background:var(--fundo)}#faixa.on{background:var(--alarme);color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;padding:14px 18px}
+section{background:var(--painel);border:1px solid var(--linha);padding:12px 14px}h2{font-size:14px;margin:0 0 8px}
+#fases{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:12px}#fases div{padding:6px 4px;background:#cfd4d6;text-align:center;font-size:12px}
+#fases .feito{background:#aeb8bd}#fases .atual{background:var(--ativo);color:#fff;font-weight:600}
+svg{width:100%;height:auto;display:block}svg text{font:13px "Segoe UI",Arial;fill:var(--texto)}svg .v{font-weight:700;font-size:15px}
+.tubo{stroke:#7b868c;stroke-width:5;fill:none}.eq{fill:#f7f8f8;stroke:#4b565c;stroke-width:2}.at{fill:#fff;stroke:#4b565c;stroke-width:2}.at.on{fill:var(--ativo)}
+button,input{font:inherit;padding:8px 10px;width:100%;margin:3px 0;border:1px solid #7b868c;background:#fff;color:var(--texto)}
+button{cursor:pointer;background:#f7f8f8}button:hover{background:#fff}button:focus-visible,input:focus-visible{outline:3px solid var(--ativo)}
+label{font-size:13px;color:var(--suave)}#msg{min-height:22px;font-weight:600}.nota{font-size:12px;color:var(--suave);padding:0 18px 14px}
+@media(max-width:900px){main{grid-template-columns:1fr}#fases{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Skid CIP simulado</h1><span>Estado <b id="estado">-</b></span><span>Equipamento <b id="status">-</b></span><span>Ciclo <b id="ciclo">-</b></span><span id="relogio"></span></header>
+<div id="faixa">Sem alarme</div>
+<main>
+<section>
+<div id="fases"></div>
+<svg viewBox="0 0 860 380" role="img" aria-label="Sinótico do skid CIP">
+<path class="tubo" d="M60 70H190V110M60 130H110V150H140M60 200H110V180H140M190 300V335H60M240 270H330M390 270H470M530 270H640V230M720 160V40H240V110M720 60H800"/>
+<rect class="eq" x="140" y="110" width="150" height="190" rx="14"/><rect id="nivel" x="143" y="297" width="144" height="0" fill="#a9c4d4"/>
+<text x="150" y="132">T-101</text><text class="v" x="150" y="205" id="LT101"></text>
+<circle class="at" id="P101" cx="360" cy="270" r="26"/><text x="342" y="315">P-101</text>
+<rect class="eq" x="470" y="245" width="60" height="50"/><text x="474" y="315">E-101</text>
+<rect class="eq" x="640" y="100" width="150" height="130" rx="14"/><text x="655" y="125">Equipamento</text>
+<circle class="at" id="V101" cx="125" cy="70" r="11"/><text x="60" y="55">V-101 água</text>
+<circle class="at" id="P102" cx="85" cy="130" r="11"/><text x="8" y="112">P-102 NaOH</text>
+<circle class="at" id="P103" cx="85" cy="200" r="11"/><text x="8" y="228">P-103 HNO3</text>
+<circle class="at" id="V106" cx="120" cy="335" r="11"/><text x="60" y="365">V-106 dreno</text>
+<circle class="at" id="V104" cx="330" cy="40" r="11"/><text x="300" y="22">V-104 retorno</text>
+<circle class="at" id="V105" cx="775" cy="60" r="11"/><text x="735" y="42">V-105 dreno</text>
+<circle class="at" id="XV101" cx="500" cy="215" r="11"/><text x="518" y="220">XV-101 vapor</text>
+<text x="400" y="350">FT-101</text><text class="v" x="450" y="350" id="FT101"></text>
+<text x="555" y="350">TT-101</text><text class="v" x="605" y="350" id="TT101"></text>
+<text x="400" y="75">TT-102</text><text class="v" x="450" y="75" id="TT102"></text>
+<text x="400" y="100">CT-101</text><text class="v" x="450" y="100" id="CT101"></text>
+<text x="400" y="125">CT-102</text><text class="v" x="450" y="125" id="CT102"></text>
+</svg>
+<div id="passo"></div>
+</section>
+<section>
+<div id="acesso"><h2>Acesso</h2><label>Usuário<input id="u" autocomplete="username"></label><label>Senha<input id="s" type="password" autocomplete="current-password"></label><button id="entrar">Entrar</button></div>
+<div id="operar" hidden><h2 id="quem"></h2>
+<label>Equipamento<input id="eq" placeholder="TQ-201"></label><label>Lote anterior<input id="lote"></label>
+<button data-a="iniciar">Iniciar ciclo</button><button data-a="reconhecer">Reconhecer alarmes</button><button data-a="retomar">Retomar ciclo</button>
+<label>Motivo do aborto<input id="motivo"></label><button data-a="abortar">Abortar ciclo</button><button data-a="rearmar">Rearmar skid</button><button id="sair">Sair</button></div>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<div class="nota">Processo simulado, sem uso GMP. <span id="ver"></span></div>
+<script>
+const $=(i)=>document.getElementById(i);let token=null;
+const F=[['PRE_ENXAGUE','Pré-enxágue'],['ALCALINA','Lavagem alcalina'],['ENXAGUE_INTERMEDIARIO','Enxágue interm.'],['ACIDA','Lavagem ácida'],['ENXAGUE_FINAL','Enxágue final'],['DRENAGEM_FINAL','Drenagem']];
+const E={PRONTO:'Pronto',EM_CICLO:'Em ciclo',RETIDO:'Retido',EMERGENCIA:'Emergência',ABORTADO:'Abortado',CONCLUIDO:'Concluído',INTERROMPIDO:'Interrompido',ESGOTANDO:'Esgotando',SUJO:'Sujo',LIMPO:'Limpo',EM_LIMPEZA:'Em limpeza'};
+const PA={ENXAGUAR:'Enxaguando',ENCHER:'Enchendo o tanque',DOSAR:'Dosando',AQUECER:'Aquecendo',CONTATO:'Tempo de contato',DRENAR:'Drenando'};
+const U={FT101:['L/min',0],TT101:['°C',1],TT102:['°C',1],CT101:['mS/cm',1],CT102:['µS/cm',2],LT101:['L',0]};
+const num=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+async function api(r,c){const x=await fetch(r,{method:c?'POST':'GET',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:c?JSON.stringify(c):undefined});return[x.status,await x.json()]}
+async function ler(){try{const[,e]=await api('/api/estado');if(!e.estado)return;
+$('estado').textContent=E[e.estado];$('status').textContent=E[e.statusEquipamento];$('ciclo').textContent=e.ciclo?e.ciclo.id:(e.ultimoCiclo||'nenhum');
+$('relogio').textContent=new Date(e.data).toLocaleString('pt-BR');$('ver').textContent='Versão '+e.versao+', aceleração '+e.aceleracao+'x.';
+const a=e.alarmes.filter(x=>!(x.reconhecido&&x.normalizado));$('faixa').className=a.length?'on':'';$('faixa').textContent=a.length?a.map(x=>x.id+' '+x.texto+(x.reconhecido?' (reconhecido)':'')).join(' | '):'Sem alarme';
+const k=F.findIndex(f=>f[0]===e.fase);$('fases').replaceChildren(...F.map((f,i)=>{const d=document.createElement('div');d.textContent=f[1];d.className=i===k?'atual':i<k||e.estado==='CONCLUIDO'?'feito':'';return d}));
+$('passo').textContent=e.passo?PA[e.passo]+', contagem válida '+num(e.tContato/60,1)+' min':'';
+for(const t in U)$(t).textContent=e.falhaSinal.includes(t)?'FALHA':(e.sinais[t]===undefined?'':(t==='CT102'&&e.sinais[t]>100?'> 100':num(Math.max(0,e.sinais[t]),U[t][1]))+' '+U[t][0]);
+for(const t of['V101','V104','V105','V106','P101','P102','P103','XV101'])$(t).classList.toggle('on',!!e.saidas[t]);
+const h=Math.max(0,Math.min(184,(e.sinais.LT101||0)/500*184));$('nivel').setAttribute('height',h);$('nivel').setAttribute('y',297-h);
+}catch{$('faixa').className='on';$('faixa').textContent='Sem comunicação com o controlador'}}
+$('entrar').onclick=async()=>{const[c,r]=await api('/api/login',{usuario:$('u').value,senha:$('s').value});$('s').value='';if(c!==200){$('msg').textContent=r.erro;return}
+token=r.token;$('quem').textContent=$('u').value+' ('+r.papel.toLowerCase()+')';$('acesso').hidden=true;$('operar').hidden=false;$('msg').textContent=''};
+$('sair').onclick=async()=>{await api('/api/logout',{});token=null;$('acesso').hidden=false;$('operar').hidden=true};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const[c,r]=await api('/api/comando',{acao:b.dataset.a,equipamento:$('eq').value,lote:$('lote').value,motivo:$('motivo').value});
+$('msg').textContent=r.erro||'Comando aceito';if(c===401){token=null;$('acesso').hidden=false;$('operar').hidden=true}});
+setInterval(ler,500);ler();
+</script>
+</body>
+</html>
