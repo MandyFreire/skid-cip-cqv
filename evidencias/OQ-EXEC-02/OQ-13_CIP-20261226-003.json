@@ -1,0 +1,31 @@
+{
+  "id": "CIP-20261226-003",
+  "equipamento": "TQ-201",
+  "lote": "SIM-0001",
+  "operador": "operador1",
+  "versaoSoftware": "1.0.1",
+  "receita": {
+    "versao": 1,
+    "parametros": {
+      "vazaoSP": 180,
+      "tempoPreEnxagueMin": 3,
+      "tempAlcalinaSP": 75,
+      "tempAlcalinaMin": 70,
+      "contatoAlcalinoMin": 10,
+      "tempoEnxagueIntermMin": 5,
+      "tempAcidaSP": 60,
+      "tempAcidaMin": 55,
+      "contatoAcidoMin": 5,
+      "condFinalMax": 5
+    }
+  },
+  "inicio": "2026-12-26T21:26:02.892Z",
+  "t0": 9422,
+  "aceleracao": 240,
+  "alarmes": [],
+  "criterios": {},
+  "fim": "2026-12-26T21:26:08.975Z",
+  "resultado": "REPROVADO",
+  "motivo": "Interrupção do controlador durante o ciclo",
+  "shaTendencia": "ef46f0b7a40e7c65c57b126e503201034e49bee951b53aba4390654a859a5b6d"
+}

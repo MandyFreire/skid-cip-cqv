@@ -1,0 +1,262 @@
+{
+  "execucao": "IQ-EXEC-02",
+  "protocolo": "IQ-001",
+  "versaoSoftware": "1.0.1",
+  "shaFluxo": "74fe2b091de6e287230da96a3075c48b5c193cc5273e7ee124471e6a91f884e0",
+  "commit": "e5f552f",
+  "alteracoesPendentes": false,
+  "node": "v22.24.0",
+  "inicio": "2026-12-26T21:25:14.490Z",
+  "casos": [
+    {
+      "id": "IQ-01",
+      "titulo": "Documentos de projeto disponíveis",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:14.491Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Conferir a presença de URS, especificação funcional, análise de risco e protocolos.",
+          "esperado": "Todos os arquivos presentes.",
+          "obtido": "6 documentos presentes",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.099Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.099Z"
+    },
+    {
+      "id": "IQ-02",
+      "titulo": "Plataforma",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.099Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Ler a versão do Node.js.",
+          "esperado": "Versão 22, igual ou superior a 22.9.",
+          "obtido": "v22.24.0",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.099Z"
+        },
+        {
+          "n": 2,
+          "acao": "Ler a versão instalada do Node-RED.",
+          "esperado": "5.0.12.",
+          "obtido": "5.0.12",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.100Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.100Z"
+    },
+    {
+      "id": "IQ-03",
+      "titulo": "Dependências",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.100Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Comparar as dependências instaladas com o arquivo de travamento.",
+          "esperado": "Sem pacote ausente ou inválido.",
+          "obtido": "npm ls sem erro",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.567Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.567Z"
+    },
+    {
+      "id": "IQ-04",
+      "titulo": "Itens de configuração",
+      "urs": [
+        "URS-26",
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.567Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Calcular o SHA-256 dos itens e comparar com configuracao/manifesto.json.",
+          "esperado": "Todos iguais ao manifesto da versão.",
+          "obtido": "13 itens iguais, versão 1.0.1",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.568Z"
+        },
+        {
+          "n": 2,
+          "acao": "Conferir se o código dentro de flows.json é igual ao de src/.",
+          "esperado": "Sete funções e a tela idênticas.",
+          "obtido": "7 funções e a tela idênticas",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.571Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.571Z"
+    },
+    {
+      "id": "IQ-05",
+      "titulo": "Partida do sistema",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.571Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Ligar o Node-RED e ler o registro de partida.",
+          "esperado": "Fluxos iniciados, sem erro e sem nó desconhecido.",
+          "obtido": "Started flows, sem erro",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.571Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.571Z"
+    },
+    {
+      "id": "IQ-06",
+      "titulo": "Configuração de segurança",
+      "urs": [
+        "URS-20",
+        "URS-26"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.571Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Carregar settings.js sem variáveis de ambiente.",
+          "esperado": "Servidor em 127.0.0.1, editor desligado, ensaio desligado, aceleração 1x, sessão de 10 min, 3 tentativas.",
+          "obtido": "127.0.0.1, editor desligado, ensaio desligado, 1x, 10 min, 3 tentativas",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.598Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.598Z"
+    },
+    {
+      "id": "IQ-07",
+      "titulo": "Entradas e saídas",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.598Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Comparar a lista de entradas e saídas da FS-001 com o programa e com o modelo.",
+          "esperado": "Todos os pontos presentes, com a mesma escala.",
+          "obtido": "18 pontos conferidos",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.599Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.599Z"
+    },
+    {
+      "id": "IQ-08",
+      "titulo": "Alarmes e intertravamentos",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.599Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Comparar as listas da FS-001 com o programa.",
+          "esperado": "14 alarmes e 8 intertravamentos presentes.",
+          "obtido": "14 alarmes e 8 intertravamentos",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.600Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.600Z"
+    },
+    {
+      "id": "IQ-09",
+      "titulo": "Usuários e senhas",
+      "urs": [
+        "URS-19",
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.600Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Ler o arquivo de usuários.",
+          "esperado": "Um usuário por perfil, senha só como hash com sal individual.",
+          "obtido": "4 usuários, 4 perfis, 4 sais distintos, nenhuma senha em texto aberto",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.600Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.600Z"
+    },
+    {
+      "id": "IQ-10",
+      "titulo": "Relógio",
+      "urs": [
+        "URS-24",
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.600Z",
+      "passos": [
+        {
+          "n": 1,
+          "acao": "Comparar o relógio da máquina com o cabeçalho Date de um servidor externo.",
+          "esperado": "Diferença de até 5 s.",
+          "obtido": "0,7 s",
+          "resultado": "PASSA",
+          "data": "2026-12-26T21:25:16.733Z"
+        }
+      ],
+      "resultado": "APROVADO",
+      "fim": "2026-12-26T21:25:16.733Z"
+    },
+    {
+      "id": "IQ-11",
+      "titulo": "Instrumentos e calibração",
+      "urs": [
+        "URS-28"
+      ],
+      "grupo": 1,
+      "inicio": "2026-12-26T21:25:16.733Z",
+      "passos": [],
+      "resultado": "N/A",
+      "justificativa": "Instrumentos virtuais. Em um skid físico, este item exige certificado de calibração vigente de FT-101, TT-101, TT-102, CT-101, CT-102, LT-101 e PT-101.",
+      "fim": "2026-12-26T21:25:16.733Z"
+    }
+  ],
+  "fim": "2026-12-26T21:25:16.750Z",
+  "resumo": {
+    "aprovados": 10,
+    "reprovados": [],
+    "naoAplicaveis": 1,
+    "passos": 12
+  }
+}

@@ -3,3 +3,4 @@ simulador/dados/
 simulador/.*
 *.log
 .DS_Store
+__pycache__/

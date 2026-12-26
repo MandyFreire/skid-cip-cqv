@@ -1,0 +1,19 @@
+26 Dec 21:25:17 - [info] 
+
+Welcome to Node-RED
+===================
+
+26 Dec 21:25:17 - [info] Node-RED version: v5.0.12
+26 Dec 21:25:17 - [info] Node.js  version: v22.24.0
+26 Dec 21:25:17 - [info] Linux 6.18.44-fc-v5705 x64 LE
+26 Dec 21:25:17 - [info] Loading palette nodes
+26 Dec 21:25:17 - [info] Settings file  : ./simulador/settings.js
+26 Dec 21:25:17 - [info] Context store  : 'default' [module=memory]
+26 Dec 21:25:17 - [info] User directory : /tmp/nr-6Re6qx
+26 Dec 21:25:17 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+26 Dec 21:25:17 - [info] Flows file     : ./simulador/flows.json
+26 Dec 21:25:17 - [info] Admin UI disabled
+26 Dec 21:25:17 - [info] Server now running at http://127.0.0.1:42741
+26 Dec 21:25:17 - [warn] Using unencrypted credentials
+26 Dec 21:25:17 - [info] Starting flows
+26 Dec 21:25:17 - [info] Started flows

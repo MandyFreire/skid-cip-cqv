@@ -1,0 +1,38 @@
+{
+  "id": "CIP-20261226-002",
+  "equipamento": "TQ-201",
+  "lote": "SIM-0001",
+  "operador": "operador1",
+  "versaoSoftware": "1.0.1",
+  "receita": {
+    "versao": 1,
+    "parametros": {
+      "vazaoSP": 180,
+      "tempoPreEnxagueMin": 3,
+      "tempAlcalinaSP": 75,
+      "tempAlcalinaMin": 70,
+      "contatoAlcalinoMin": 10,
+      "tempoEnxagueIntermMin": 5,
+      "tempAcidaSP": 60,
+      "tempAcidaMin": 55,
+      "contatoAcidoMin": 5,
+      "condFinalMax": 5
+    }
+  },
+  "inicio": "2026-12-26T21:25:19.419Z",
+  "t0": 288,
+  "aceleracao": 240,
+  "alarmes": [
+    {
+      "id": "AL-01",
+      "texto": "Parada de emergência acionada",
+      "tProcesso": 1585
+    }
+  ],
+  "criterios": {},
+  "fim": "2026-12-26T21:25:25.819Z",
+  "duracaoProcessoS": 1297,
+  "resultado": "REPROVADO",
+  "motivo": "Parada de emergência",
+  "shaTendencia": "b3a33b6b91b478814ab8119c2f9c9de4303e326aca8c8a037fef20b472b300a8"
+}

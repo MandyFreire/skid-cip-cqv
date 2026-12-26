@@ -1,0 +1,61 @@
+{
+  "id": "CIP-20261226-001",
+  "equipamento": "TQ-201",
+  "lote": "SIM-0001",
+  "operador": "operador1",
+  "versaoSoftware": "1.0.1",
+  "receita": {
+    "versao": 1,
+    "parametros": {
+      "vazaoSP": 180,
+      "tempoPreEnxagueMin": 3,
+      "tempAlcalinaSP": 75,
+      "tempAlcalinaMin": 70,
+      "contatoAlcalinoMin": 10,
+      "tempoEnxagueIntermMin": 5,
+      "tempAcidaSP": 60,
+      "tempAcidaMin": 55,
+      "contatoAcidoMin": 5,
+      "condFinalMax": 5
+    }
+  },
+  "inicio": "2026-12-26T21:25:18.339Z",
+  "t0": 49,
+  "aceleracao": 240,
+  "alarmes": [],
+  "criterios": {
+    "lavagemAlcalina": {
+      "contatoMin": 10,
+      "contatoRequeridoMin": 10,
+      "tempMinC": 70.1,
+      "limiteTempC": 70,
+      "vazaoMinLmin": 180,
+      "limiteVazaoLmin": 160,
+      "condMinmScm": 79.2,
+      "condMaxmScm": 79.2,
+      "ok": true
+    },
+    "lavagemAcida": {
+      "contatoMin": 5,
+      "contatoRequeridoMin": 5,
+      "tempMinC": 55.1,
+      "limiteTempC": 55,
+      "vazaoMinLmin": 180,
+      "limiteVazaoLmin": 160,
+      "condMinmScm": 62.8,
+      "condMaxmScm": 62.8,
+      "ok": true
+    },
+    "condFinal": {
+      "valor": 2.86,
+      "limite": 5,
+      "unidade": "uS/cm",
+      "ok": true
+    }
+  },
+  "fim": "2026-12-26T21:25:34.754Z",
+  "duracaoProcessoS": 3942.5,
+  "resultado": "CONFORME",
+  "motivo": "Todos os critérios atendidos",
+  "shaTendencia": "ba66bcd29ee21179cd2e89eab29d8327869a41b002713b4390b3773aa6fd1ed2"
+}
