@@ -1,5 +1,7 @@
 # Qualificação de um skid CIP simulado (CQV, GAMP 5)
 
+**Primeira vez por aqui?** Comece pelo [COMECE_AQUI.md](COMECE_AQUI.md). Em 5 minutos, sem instalar nada, você acompanha uma falha real do teste até a correção.
+
 Pacote de documentos e ensaios para qualificar um skid de limpeza CIP. O skid é simulado em Node-RED, e a OQ foi executada de verdade contra esse simulador: a primeira versão reprovou 4 de 23 casos, as falhas viraram desvios, o software foi corrigido e o protocolo inteiro foi repetido.
 
 > Projeto de portfólio. O processo e os instrumentos são simulados, não há uso GMP, não houve revisão por uma unidade da qualidade e os campos de assinatura estão vazios de propósito.
